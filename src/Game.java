@@ -1,41 +1,33 @@
+
 import java.util.Scanner;
 import java.util.ArrayList;
 
-/**
- * Controls the main game flow and menu system.
- *
- * Student Notes:
- * - This class handles the main menu and user choices.
- * - You will expand this class throughout the project.
- * - Keep major game flow here, and move detailed logic into other classes later.
- */
 public class Game {
 
     private Scanner input;
     private Player player;
     private boolean running;
+
     private ArrayList<Item> inventory = new ArrayList<>();
     private ArrayList<IslandLocation> locations = new ArrayList<>();
+    private ArrayList<Character> characters = new ArrayList<>();
 
-    /**
-     * Constructs the game and prepares required resources.
-     */
     public Game() {
         input = new Scanner(System.in);
         running = true;
-        
+
         inventory.add(new Item("Water", "Drinking water", 3));
         inventory.add(new Item("Rope", "Useful for climbing", 1));
         inventory.add(new Item("Food", "Emergency food supplies", 5));
-        
+
         locations.add(new IslandLocation("Sunny Beach", "A peaceful starting area", 1));
         locations.add(new IslandLocation("Hidden Cave", "A dark cave with unknown dangers", 7));
         locations.add(new IslandLocation("Dense Jungle", "A forest filled with wildlife", 5));
+
+        characters.add(new Survivor("Zoe", 10));
+        characters.add(new IslandExplorer("Jordan", 8));
     }
 
-    /**
-     * Starts the game loop.
-     */
     public void start() {
         Utils.printHeader("Welcome to Lost Shores");
 
@@ -60,8 +52,11 @@ public class Game {
                     exitGame();
                     break;
                 case 6:
-                	viewInventory();
-                	break;
+                    viewInventory();
+                    break;
+                case 7:
+                    viewCharacters();
+                    break;
                 default:
                     System.out.println("Invalid choice. Please select a valid menu option.");
             }
@@ -70,9 +65,6 @@ public class Game {
         input.close();
     }
 
-    /**
-     * Displays the main menu.
-     */
     private void displayMenu() {
         System.out.println();
         System.out.println("========== MAIN MENU ==========");
@@ -82,11 +74,10 @@ public class Game {
         System.out.println("4. Start Placeholder Action");
         System.out.println("5. Exit");
         System.out.println("6. View Inventory");
+        System.out.println("7. View Island Characters");
+        System.out.println("===============================");
     }
 
-    /**
-     * Creates a player if one does not already exist.
-     */
     private void createPlayer() {
         if (player != null) {
             System.out.println("A player has already been created.");
@@ -100,9 +91,6 @@ public class Game {
         System.out.println("Welcome, " + player.getName() + "!");
     }
 
-    /**
-     * Allows the user to choose a theme for the project.
-     */
     private void chooseGameMode() {
         if (player == null) {
             System.out.println("Create a player first before choosing a theme.");
@@ -129,19 +117,17 @@ public class Game {
                 player.setGameMode(GameMode.SPACE_EXPLORER);
                 break;
             case 4:
-            	player.setGameMode(GameMode.SURVIVAL_ISLAND);
-            	break;
+                player.setGameMode(GameMode.SURVIVAL_ISLAND);
+                break;
             default:
                 System.out.println("Invalid theme choice.");
                 return;
         }
 
-        System.out.println("Theme selected: " + player.getGameMode().getDisplayName());
+        System.out.println("Theme selected: "
+                + player.getGameMode().getDisplayName());
     }
 
-    /**
-     * Displays current player information.
-     */
     private void viewPlayer() {
         if (player == null) {
             System.out.println("No player has been created yet.");
@@ -156,35 +142,36 @@ public class Game {
                 : player.getGameMode().getDisplayName()));
     }
 
-    /**
-     * Placeholder method students can replace with real features later.
-     */
     private void runPlaceholderAction() {
-  
-    	    if (player == null) {
-    	        System.out.println("Create a player first.");
-    	        return;
-    	    }
+        if (player == null) {
+            System.out.println("Create a player first.");
+            return;
+        }
 
-    	    System.out.println(player.getName() + " is preparing for an adventure!");
-    	    System.out.println("Your first mission is coming soon.");
-    	}
-    /**
-     * Ends the game loop.
-     */
+        System.out.println(player.getName()
+                + " is preparing for an adventure!");
+        System.out.println("Your first mission is coming soon.");
+    }
+
+    private void viewInventory() {
+        System.out.println("\n=== YOUR INVENTORY ===");
+
+        for (Item item : inventory) {
+            System.out.println(item.getName()
+                    + " - Quantity: " + item.getQuantity());
+        }
+    }
+
+    private void viewCharacters() {
+        System.out.println("\n=== ISLAND CHARACTERS ===");
+
+        for (Character character : characters) {
+            System.out.println(character.getSummary());
+        }
+    }
+
     private void exitGame() {
         System.out.println("Exiting program. Thanks for playing.");
         running = false;
     }
-    
-    private void viewInventory() {
-    	System.out.println("\n=== YOUR INVENTORY ===");
-    	
-    	for (Item item : inventory) {
-    		System.out.println(item.getName() + " - Quantity: "
-    				+ item.getQuantity());
-    	}
-    	}
-    
 }
-    		
