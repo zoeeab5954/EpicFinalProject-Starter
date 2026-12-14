@@ -60,6 +60,9 @@ public class Game {
                 case 7:
                     viewCharacters();
                     break;
+                case 8:
+                	viewProgress();
+                	break;
                 default:
                     System.out.println("Invalid choice. Please select a valid menu option.");
             }
@@ -78,6 +81,7 @@ public class Game {
         System.out.println("5. Exit");
         System.out.println("6. View Inventory");
         System.out.println("7. View Island Characters");
+        System.out.println("8. View Survival Progress");
         System.out.println("===============================");
     }
 
@@ -208,4 +212,11 @@ public class Game {
         System.out.println("Exiting program. Thanks for playing.");
         running = false;
     }
+    
+    private void viewProgress() {
+        System.out.println("\n=== SURVIVAL PROGRESS ===");
+        System.out.println("Missions completed: " + missionsCompleted);
+        System.out.println("Survival points: " + survivalPoints);
+    }
+    
 }
