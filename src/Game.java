@@ -12,6 +12,9 @@ public class Game {
     private ArrayList<IslandLocation> locations = new ArrayList<>();
     private ArrayList<Character> characters = new ArrayList<>();
 
+    private int missionsCompleted = 0;
+    private int survivalPoints = 0;
+
     public Game() {
         input = new Scanner(System.in);
         running = true;
@@ -71,7 +74,7 @@ public class Game {
         System.out.println("1. Create Player");
         System.out.println("2. Choose Game Theme");
         System.out.println("3. View Player");
-        System.out.println("4. Start Placeholder Action");
+        System.out.println("4. Start Survival Mission");
         System.out.println("5. Exit");
         System.out.println("6. View Inventory");
         System.out.println("7. View Island Characters");
@@ -148,9 +151,40 @@ public class Game {
             return;
         }
 
-        System.out.println(player.getName()
-                + " is preparing for an adventure!");
-        System.out.println("Your first mission is coming soon.");
+        System.out.println("\n=== ISLAND SURVIVAL MISSION ===");
+        System.out.println("1. Explore the beach");
+        System.out.println("2. Search the jungle");
+        System.out.println("3. Return to camp");
+
+        int choice = Utils.readInt(input, "Choose your action: ");
+
+        switch (choice) {
+            case 1:
+                survivalPoints += 10;
+                missionsCompleted++;
+                inventory.get(0).addQuantity(1);
+                System.out.println("You found fresh water!");
+                break;
+
+            case 2:
+                survivalPoints += 20;
+                missionsCompleted++;
+                inventory.get(2).addQuantity(2);
+                System.out.println("You collected food in the jungle!");
+                break;
+
+            case 3:
+                System.out.println("You returned safely to camp.");
+                break;
+
+            default:
+                System.out.println("Invalid mission choice. Try again.");
+                return;
+        }
+
+        System.out.println("Missions completed: " + missionsCompleted);
+        System.out.println("Survival points: " + survivalPoints);
+        viewInventory();
     }
 
     private void viewInventory() {
